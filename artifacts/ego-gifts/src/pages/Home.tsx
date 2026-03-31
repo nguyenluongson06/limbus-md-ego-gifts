@@ -19,6 +19,7 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [activeKeywords, setActiveKeywords] = useState<Set<Keyword>>(new Set());
   const [filterMode, setFilterMode] = useState<FilterMode>("any");
+  const [keywordlessOnly, setKeywordlessOnly] = useState(false);
   const [selectedGift, setSelectedGift] = useState<Gift | null>(null);
 
   const filteredGifts = useMemo(() => {
@@ -29,7 +30,9 @@ export default function Home() {
       result = result.filter((g) => g.name.toLowerCase().includes(q));
     }
 
-    if (activeKeywords.size > 0) {
+    if (keywordlessOnly) {
+      result = result.filter((g) => g.keywords.length === 0);
+    } else if (activeKeywords.size > 0) {
       const kws = Array.from(activeKeywords);
       if (filterMode === "any") {
         result = result.filter((g) =>
@@ -43,9 +46,10 @@ export default function Home() {
     }
 
     return result;
-  }, [search, activeKeywords, filterMode]);
+  }, [search, activeKeywords, filterMode, keywordlessOnly]);
 
   function toggleKeyword(kw: Keyword) {
+    setKeywordlessOnly(false);
     setActiveKeywords((prev) => {
       const next = new Set(prev);
       if (next.has(kw)) {
@@ -57,13 +61,21 @@ export default function Home() {
     });
   }
 
+  function toggleKeywordless() {
+    setKeywordlessOnly((prev) => !prev);
+    if (!keywordlessOnly) {
+      setActiveKeywords(new Set());
+    }
+  }
+
   function clearFilters() {
     setSearch("");
     setActiveKeywords(new Set());
+    setKeywordlessOnly(false);
     setSelectedGift(null);
   }
 
-  const hasFilters = search.trim() !== "" || activeKeywords.size > 0;
+  const hasFilters = search.trim() !== "" || activeKeywords.size > 0 || keywordlessOnly;
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -168,6 +180,30 @@ export default function Home() {
                 />
               ))}
             </div>
+          </div>
+
+          {/* Keywordless / Fuse-only */}
+          <div>
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+              Other
+            </p>
+            <button
+              data-testid="chip-keyword-keywordless"
+              onClick={toggleKeywordless}
+              className={`flex items-center gap-1 px-2 py-1 rounded text-xs font-medium border transition-all ${
+                keywordlessOnly
+                  ? "border-primary bg-primary/10 text-primary"
+                  : "border-border bg-muted/50 text-muted-foreground hover:border-primary/50 hover:text-foreground"
+              }`}
+            >
+              <img
+                src="https://gll-fun.com/images/md-filter/none.webp"
+                alt="Keywordless"
+                className="w-4 h-4 object-contain"
+                onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+              />
+              Keywordless (Fuse-only)
+            </button>
           </div>
 
           {/* Clear */}
