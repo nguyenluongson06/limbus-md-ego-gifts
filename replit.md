@@ -48,6 +48,19 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 - `pnpm run build` — runs `typecheck` first, then recursively runs `build` in all packages that define it
 - `pnpm run typecheck` — runs `tsc --build --emitDeclarationOnly` using project references
 
+## Artifacts
+
+### `artifacts/ego-gifts` (`@workspace/ego-gifts`)
+
+Frontend-only React+Vite app. EGO gift search tool for Limbus Company's Mirror Dungeon mode. Data scraped from gll-fun.com and embedded statically in `src/data/gifts.ts` (413 gifts). No backend or database needed.
+
+- Search by name
+- Filter by status effect keywords (Burn, Bleed, Tremor, Rupture, Sinking, Poise, Charge)
+- Filter by damage type (Blunt, Slash, Pierce)
+- Match Any / Match All filter modes
+- Click gift to see detail panel with keyword chips
+- All images loaded directly from gll-fun.com CDN
+
 ## Packages
 
 ### `artifacts/api-server` (`@workspace/api-server`)

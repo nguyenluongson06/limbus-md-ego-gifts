@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Limbus EGO Gifts"
+version = "1.0.0"
+id = "artifacts/ego-gifts"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22811
+
+[services.development]
+run = "pnpm --filter @workspace/ego-gifts run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ego-gifts", "run", "build" ]
+publicDir = "artifacts/ego-gifts/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22811"
+BASE_PATH = "/"
