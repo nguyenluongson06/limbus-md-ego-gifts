@@ -202,7 +202,7 @@ export default function Home() {
                 className="w-4 h-4 object-contain"
                 onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
               />
-              Keywordless (Fuse-only)
+              Keywordless
             </button>
           </div>
 
